@@ -160,7 +160,7 @@ Remove the first character (the one we just stored in `$c`) from `$i`.
         b=30;
 ```
 
-Restore the base background increment in case we previously changed it to 90 while processing a bright color symbol. 
+Restore the base brightness increment in case we previously changed it to 90 while processing a bright color symbol. 
 
 ```bash
         case $c in
