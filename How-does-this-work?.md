@@ -32,8 +32,8 @@ Before we dive into a line-by-line explanation, let's consider some properties o
 
 The main shortcuts used in this function are inspired by two observations here:
 
-* For any given hue, the bright version is the the normal version plus 10.
-* For any foreground color, the background version is the foreground version plus 60. 
+* For any foreground color, the background version is the foreground version plus 10. 
+* For any given hue, the bright version is the the normal version plus 60.
 
 ## Unfolding
 
