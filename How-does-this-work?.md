@@ -295,4 +295,6 @@ What if we made it through the whole while loop without ever seeing a valid form
 
 ## In closing
 
+Big thanks to [/r/bash](https://old.reddit.com/r/bash/) for [lots of great tips and feedback](https://old.reddit.com/r/bash/comments/11sjtcu/ansi_coloring_function_for_bash_scripts_absurdly/).
+
 I doubt many people will read this far, but even if nobody ever does it was a worthwhile effort. [Rubber duck debugging...](https://en.wikipedia.org/wiki/Rubber_duck_debugging) in the course of explaining how this thing works, I realized a bunch of ways to improve it (basically all [the commits](https://github.com/rustyflavor/clr.sh/commits/main/clr.sh) up to 20 March) and taught myself a lot about bash. 
