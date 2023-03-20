@@ -2,10 +2,10 @@ You'd be crazy to paste an inscrutable mess like this in one of your scripts wit
 
 I've spent two or three mornings a week on this for the past three weeks, so like 15 cups of coffee have gone into five lines of bash. I feel like it's pretty bulletproof, but see for yourself! 
 
-We'll start by looking at the current function as of commit [`57dd68e`](https://github.com/rustyflavor/clr.sh/commit/57dd68e8e4289316aa699b13fcdb1ef49994dc29). 
+We'll start by looking at the current function as of commit [`0391803`](https://github.com/rustyflavor/clr.sh/blob/03918039f05bd4a141a099f9a6144be97cdd1e15/clr.sh). 
 
 ```bash
-((BASH_VERSINFO[0]>3))&&clr(){ local i=$1 l=krgybmcw@ b g c s
+((BASH_VERSINFO[0]>3))&&clr(){ local i=$1 l=krgybmcw@ b g c s x
 while c=${i::1};[ "$c" ]&&((g<11));do i=${i:1};b=30;case $c in +)s+=";1";;
 =)s+=";22";;_)s+=";4";;-)s+=";24";;.)((g+=10));;[${l^^}])b=90;;& [${l^^}]|[$l])
 x=${l%"${c,}"*};x=${#x};x=$((x<8?x+b+g:39+g));s+=";$x";((g+=10));esac;done;
@@ -44,7 +44,7 @@ $ type clr
 clr is a function
 clr ()
 {
-    local i=$1 l=krgybmcw@ b g c s;
+    local i=$1 l=krgybmcw@ b g c s x;
     while c=${i::1};
     [ "$c" ] && ((g<11)); do
         i=${i:1};
@@ -131,7 +131,7 @@ The variables represent the following:
 
 `l` is our `l`ist of acceptable color symbols, in order of the ANSI color value. The ordering lets us do a neat trick later. 
 
-#### `b g c s`
+#### `b g c s x`
 
 `b` is our `b`rightness value. It will be 30 when we're dealing with normal colors and 90 when we're dealing with bright colors. 
 
@@ -140,6 +140,8 @@ The variables represent the following:
 `c` holds a single `c`haracter from `i`nput at a time as we loop through them all. 
 
 `s` will be filled with the part of the control `s`equence that will be placed between `\e[`...`m` after all the `i`nput is processed. 
+
+`x` will be used to find the offset of the `c`haracter within the `l`ist for [dark magic](#xx8xbg39g). 
 
 ```bash
     while c=${i::1};
