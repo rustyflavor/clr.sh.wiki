@@ -265,6 +265,21 @@ For the `@` symbol, `x` is set to ( 39 + background increment ). (Remember, `\e[
 
 Finally, we have a color value, so we add it to the control sequence `$s`.
 
+> **Update:** 
+
+> ```
+> x=$((x<8?x+b+g:39+g)); s+=";$x";
+> ```
+
+> has the same result as:
+
+> ```
+> s+=";$((x<8?x+b+g:39+g))";
+> ```
+
+> ... so I've collapsed them. 
+
+
 #### ((g+=10))
 
 Now we increment the `$g` background increment. 
