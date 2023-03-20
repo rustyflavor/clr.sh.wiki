@@ -87,7 +87,7 @@ It's a good illustration of the importance of descriptive variable names when yo
 
 So, let's take it on one command at a time.
 
-## Play-by-play
+## Line-by-line
 
 ### Compatibility Wrapper
 
@@ -287,7 +287,7 @@ Notice without a `*) ... ;;` clause, we don't have any handling for unrecognized
 }
 ```
 
-Finally, return the `$s` string we've been building, sandwiched between `\e[` and `m`. 
+Finally, return the `$s` string we've been building, sandwiched between `\e[` and `m`. The `%b` argument tells bash's native `printf` to convert that `\e` into a proper escape for us. 
 
 Since bash doesn't have a native `join`-like function for putting a set of characters together separated by a delimiter like `;`, we've been putting a `;` at the start of every parameter we added. We'll end up here with `$s` set to something like `;1;34;104` which is one too many semicolons, so by using `${s#;}` we strip off the first one. 
 
