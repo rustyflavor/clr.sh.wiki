@@ -281,6 +281,8 @@ End the case tests.
 
 Notice without a `*) ... ;;` clause, we don't have any handling for unrecognized characters. That's fine, we just want to discard them, which happened when we did `i=${i:1}` to chop it off before the case statement began. 
 
+#### Final output
+
 ```
     done;
     printf %b "\e[${s#;}m"
